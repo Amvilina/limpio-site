@@ -26,14 +26,19 @@
 
   .price__item {
     display: grid;
-    grid-template-columns: 1fr 8.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 1rem;
+    min-width: 0;
     min-height: 9.5rem;
     padding: 1.15rem 1.15rem 1.15rem 1.35rem;
     border-radius: var(--radius-m);
     background: var(--color-foam);
     color: var(--color-fg);
+  }
+
+  .price__text {
+    min-width: 0;
   }
 
   .price__item img {
@@ -44,6 +49,18 @@
     object-position: center;
     pointer-events: none;
     mix-blend-mode: multiply;
+  }
+
+  @media (max-width: 26rem) {
+    .price__item {
+      gap: 0.75rem;
+      padding-inline: 1rem 0.75rem;
+    }
+
+    .price__item img {
+      width: 5.75rem;
+      height: 5.75rem;
+    }
   }
 
   .price__item h3 {
@@ -67,9 +84,15 @@
 
   .price__item li {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: var(--space-3);
+    gap: 0.2rem var(--space-3);
     font-weight: 600;
+  }
+
+  .price__item li > span:last-child {
+    margin-left: auto;
+    white-space: nowrap;
   }
 
   .price__note {

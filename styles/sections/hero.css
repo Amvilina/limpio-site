@@ -109,4 +109,24 @@
       width: 50%;
     }
   }
+
+  @media (max-width: 26rem) {
+    .hero__container {
+      padding-bottom: calc((100% - 2rem) * 0.46 * 713 / 660 + 0.75rem);
+    }
+
+    .hero__copy {
+      position: relative;
+      z-index: 2;
+      max-width: 100%;
+    }
+
+    .hero .btn {
+      white-space: nowrap;
+    }
+
+    .hero__media {
+      width: 46%;
+    }
+  }
 }
